@@ -141,7 +141,7 @@ jobs:
           AWS_SECRET_ACCESS_KEY: test
         run: terraform plan -input=false -out=tfplan -var-file=zz_ci.tfvars
       - name: upload tfplan artifact for human review
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tfplan-${{ strategy.job-index }}
           path: ${{ matrix.module.path }}/tfplan
@@ -162,7 +162,7 @@ jobs:
         # repo's own testing conventions explicitly reject (see ci.yml's
         # regression-corpus-gate comment). Findings surface via the
         # code-scanning dashboard instead, same posture as CodeQL/Scorecard.
-        uses: bridgecrewio/checkov-action@f967808197a8d784d3e72919f38c3ff0cda7884e # v12.3122.0
+        uses: bridgecrewio/checkov-action@b17b606d6ec72bb8ba5721ad5b7e340b80a9fc39 # v12.3142.0
         with:
           directory: terraform/
           framework: terraform
@@ -170,7 +170,7 @@ jobs:
           soft_fail: true
       - name: Upload SARIF to code scanning
         if: always()
-        uses: github/codeql-action/upload-sarif@b96794f015dfd88f77b49b1c93e0fa7110f94c63 # v4.38.0
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           sarif_file: results.sarif
           category: checkov-terraform
@@ -182,7 +182,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: gateway/go.mod
       - name: install kubeconform
@@ -234,7 +234,7 @@ jobs:
         # scan doesn't need it rendered to check the committed resources.
         # soft_fail for the same no-guessed-baseline reason as the
         # terraform-checkov job above.
-        uses: bridgecrewio/checkov-action@f967808197a8d784d3e72919f38c3ff0cda7884e # v12.3122.0
+        uses: bridgecrewio/checkov-action@b17b606d6ec72bb8ba5721ad5b7e340b80a9fc39 # v12.3142.0
         with:
           directory: deploy/k8s/base
           framework: kubernetes
@@ -242,7 +242,7 @@ jobs:
           soft_fail: true
       - name: Upload SARIF to code scanning
         if: always()
-        uses: github/codeql-action/upload-sarif@b96794f015dfd88f77b49b1c93e0fa7110f94c63 # v4.38.0
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           sarif_file: results.sarif
           category: checkov-kubernetes
